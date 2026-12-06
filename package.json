@@ -19,5 +19,8 @@
     "#lib": "./src/lib",
     "#lib/*": "./src/lib/*"
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  }
 }
