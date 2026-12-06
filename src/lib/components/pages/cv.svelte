@@ -69,7 +69,7 @@
         {#each t.projects as project}
           <div class="entry">
             <div class="entry-head">
-              <h3>{project.name} · <a href={project.url}>{host(project.url)}</a></h3>
+              <h3>{project.name}{#if project.url} · <a href={project.url}>{host(project.url)}</a>{/if}</h3>
               <span class="dates">{project.dates}</span>
             </div>
             <p class="stack">{project.stack}</p>
@@ -316,9 +316,11 @@
   }
 
   @media print {
+    /* Zero page margins leave the browser no room for its date/title/URL header and
+       page-number footer; the sheet's padding provides the visible margins instead. */
     @page {
       size: letter;
-      margin: 0.4in 0.45in;
+      margin: 0;
     }
     :global(html),
     :global(body) {
@@ -336,7 +338,7 @@
     .sheet {
       max-width: none;
       margin: 0;
-      padding: 0;
+      padding: 0.4in 0.45in;
       border: none;
       box-shadow: none;
       font-size: 9.4pt;

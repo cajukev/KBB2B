@@ -297,7 +297,7 @@
       <img src="Phone.svg" alt={t["section6.phone"]} />
     </a>
     <a href="https://github.com/cajukev" class="appear">
-      <img src="Github.svg" alt="GitHub" />
+      <img src="Github-white.svg" alt="GitHub" />
     </a>
   </div>
   <a class="cvLink appear" href={lang === "fr" ? "/fr/cv" : "/cv"}>{t["section6.cv"]}</a>

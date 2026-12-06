@@ -30,7 +30,7 @@
     "skills": [
       { "name": "Front-end", "items": ["TypeScript, JavaScript, HTML, CSS/SCSS", "Angular, Web Components", "Svelte 5, SvelteKit", "Vue, Nuxt", "React, Next.js"] },
       { "name": "Rendu et performance", "items": ["SSR, SSG, streaming", "Google Lighthouse 4x100", "Design responsive, accessibilité"] },
-      { "name": "IA", "items": ["API Gemini, OpenRouter", "Prompts système et garde-fous", "Pipelines LLM en plusieurs étapes", "Filtrage des entrées, speech-to-text", "Claude Code"] },
+      { "name": "IA", "items": ["API Gemini, OpenRouter", "Prompts système et garde-fous", "Pipelines LLM en plusieurs étapes", "Filtrage des entrées, speech-to-text", "Llama.cpp, inférence locale", "Claude Code"] },
       { "name": "Données et services", "items": ["Supabase (auth, migrations SQL)", "Routes d'API, API REST", "Stripe (abonnements, webhooks)", "Java Spring"] },
       { "name": "Qualité et déploiement", "items": ["Vitest", "Git, pull requests, CI/CD", "Vercel, Netlify"] }
     ],
@@ -70,6 +70,14 @@
           "Fournisseurs interchangeables (Gemini, OpenRouter); raisonnement désactivé sur les textes courts pour réduire latence et coût",
           "Sortie HTML du modèle filtrée par liste blanche; abonnements Stripe, 10 langues, tests Vitest"
         ]
+      },
+      {
+        "name": "Serveur LLM local",
+        "url": "",
+        "dates": "",
+        "stack": "Llama.cpp",
+        "summary": "Ordinateur amateur que j'ai monté pour faire tourner des LLM localement, et programme qui utilise Llama.cpp pour y servir des modèles.",
+        "bullets": []
       },
       {
         "name": "Super Custom Packs",
@@ -139,7 +147,7 @@
     "skills": [
       { "name": "Front-end", "items": ["TypeScript, JavaScript, HTML, CSS/SCSS", "Angular, Web Components", "Svelte 5, SvelteKit", "Vue, Nuxt", "React, Next.js"] },
       { "name": "Rendering and performance", "items": ["SSR, SSG, streaming", "Google Lighthouse 4x100", "Responsive design, accessibility"] },
-      { "name": "AI", "items": ["Gemini API, OpenRouter", "System prompts and guardrails", "Multi-step LLM pipelines", "Input screening, speech-to-text", "Claude Code"] },
+      { "name": "AI", "items": ["Gemini API, OpenRouter", "System prompts and guardrails", "Multi-step LLM pipelines", "Input screening, speech-to-text", "Llama.cpp, local inference", "Claude Code"] },
       { "name": "Data and services", "items": ["Supabase (auth, SQL migrations)", "API routes, REST APIs", "Stripe (subscriptions, webhooks)", "Java Spring"] },
       { "name": "Quality and deployment", "items": ["Vitest", "Git, pull requests, CI/CD", "Vercel, Netlify"] }
     ],
@@ -179,6 +187,14 @@
           "Swappable providers (Gemini, OpenRouter); reasoning off for short texts to cut latency and cost",
           "Model HTML output filtered through an allowlist; Stripe subscriptions, 10 languages, Vitest tests"
         ]
+      },
+      {
+        "name": "Local LLM server",
+        "url": "",
+        "dates": "",
+        "stack": "Llama.cpp",
+        "summary": "A hobbyist computer I built to run LLMs locally, and a program that uses Llama.cpp to serve models on it.",
+        "bullets": []
       },
       {
         "name": "Super Custom Packs",
