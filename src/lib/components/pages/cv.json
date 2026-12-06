@@ -26,7 +26,7 @@
       "languages": "Langues",
       "interests": "Intérêts"
     },
-    "profile": "Développeur web depuis plus de quatre ans, je construis des interfaces rapides et accessibles en Angular, Svelte et Vue. J'ai mis en production Secular Tarot, une application propulsée par des LLM, avec abonnements Stripe et 10 langues. Je développe au quotidien avec des outils d'IA comme Claude Code, et j'utilise l'IA quand elle sert une vraie idée.",
+    "profile": "Développeur web depuis plus de quatre ans, je crée des interfaces rapides et accessibles en Angular, Svelte et Vue. J'ai mis en production Secular Tarot, une application propulsée par des LLM (abonnements Stripe, 10 langues). Je code au quotidien avec des outils d'IA comme Claude Code, et j'utilise l'IA quand elle sert une vraie idée.",
     "skills": [
       { "name": "Front-end", "items": ["TypeScript, JavaScript, HTML, CSS/SCSS", "Angular, Web Components", "Svelte 5, SvelteKit", "Vue, Nuxt", "React, Next.js"] },
       { "name": "Rendu et performance", "items": ["SSR, SSG, streaming", "Google Lighthouse 4x100", "Design responsive, accessibilité"] },
@@ -52,7 +52,7 @@
         "dates": "septembre 2017 – mai 2022",
         "bullets": [
           "Saisie et maintien de données dans un système de gestion de contenu, où la précision compte",
-          "Travail dans un environnement professionnel en technologie, en parallèle de mes études"
+          "Environnement professionnel en technologie, en parallèle de mes études"
         ]
       }
     ],
@@ -62,13 +62,13 @@
         "url": "https://seculartarot.cards",
         "dates": "2023 – aujourd'hui",
         "stack": "SvelteKit, Svelte 5, TypeScript, Supabase, Gemini, Stripe, Vercel",
-        "summary": "Application de réflexion par le tarot, sans prétention divinatoire, où un LLM transforme un tirage en lecture écrite. Née d'un concours de développement web, aujourd'hui en production.",
+        "summary": "Application de réflexion par le tarot, sans prétention divinatoire: un LLM transforme un tirage en lecture écrite. Née d'un concours de développement web.",
         "bullets": [
-          "Pipeline LLM en deux étapes (analyse, puis lecture), diffusé en continu à l'interface",
-          "Contrat de prompt partagé par tous les appels, et modèle de filtrage qui refuse les questions hors cadre",
-          "« Voix » configurables: ton, forme et température par style, et voix créées par les utilisateurs",
-          "Fournisseurs interchangeables (Gemini, OpenRouter); raisonnement désactivé sur les textes courts pour réduire latence et coût",
-          "Sortie HTML du modèle filtrée par liste blanche; abonnements Stripe, 10 langues, tests Vitest"
+          "Pipeline LLM en deux étapes (analyse, puis lecture) diffusé en continu",
+          "Contrat de prompt commun à tous les appels; un modèle filtre les questions hors cadre",
+          "« Voix » configurables (ton, forme, température) et voix créées par les utilisateurs",
+          "Fournisseurs interchangeables (Gemini, OpenRouter); pas de raisonnement sur les textes courts, pour la latence et le coût",
+          "HTML du modèle filtré par liste blanche; abonnements Stripe, 10 langues, tests Vitest"
         ]
       },
       {
@@ -76,7 +76,7 @@
         "url": "",
         "dates": "",
         "stack": "Llama.cpp",
-        "summary": "Ordinateur amateur que j'ai monté pour faire tourner des LLM localement, et programme qui utilise Llama.cpp pour y servir des modèles.",
+        "summary": "Ordinateur amateur monté pour faire tourner des LLM localement, et programme qui sert les modèles avec Llama.cpp.",
         "bullets": []
       },
       {
@@ -84,7 +84,7 @@
         "url": "https://super-custom-packs.vercel.app",
         "dates": "2022",
         "stack": "SvelteKit (SSR), Supabase, Vercel",
-        "summary": "Site permettant aux joueurs de Super Auto Pets de partager et copier des packs personnalisés.",
+        "summary": "Site où les joueurs de Super Auto Pets partagent et copient des packs personnalisés.",
         "bullets": [
           "Google Lighthouse 4x100: performance, accessibilité, bonnes pratiques et SEO",
           "Rendu côté serveur pour un premier affichage rapide, design responsive, déploiement continu"
