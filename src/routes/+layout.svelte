@@ -1,10 +1,10 @@
 <script>
-  import { onMount } from "svelte";
   import "../app.scss";
+  let { children } = $props();
 </script>
 
 <div class="container">
-  <slot />
+  {@render children()}
 </div>
 
 <style lang="scss">

@@ -1,7 +1,7 @@
 <script>
   import translation from "./footer.json";
-  export let lang;
-  let t = translation[lang];
+  let { lang } = $props();
+  const t = $derived(translation[lang]);
 </script>
 
 <div class="container">

@@ -1,0 +1,220 @@
+{
+  "fr": {
+    "meta": {
+      "title": "Kevin Brousseau, CV",
+      "description": "CV de Kevin Brousseau, développeur web près de Montréal: Angular, Svelte, Vue, TypeScript et produits propulsés par l'IA."
+    },
+    "ui": {
+      "back": "Portfolio",
+      "home": "/fr",
+      "switchLabel": "English",
+      "switchHref": "/cv",
+      "download": "Télécharger en PDF"
+    },
+    "name": "Kevin Brousseau",
+    "subtitle": "Développeur web passionné d'IA",
+    "location": "Châteauguay (Québec)",
+    "phone": "514-550-7051",
+    "email": "kevin.brousseau98@gmail.com",
+    "github": "github.com/cajukev",
+    "headings": {
+      "profile": "Profil",
+      "experience": "Expérience",
+      "projects": "Projets",
+      "skills": "Compétences",
+      "education": "Formation",
+      "languages": "Langues",
+      "interests": "Intérêts"
+    },
+    "profile": "Développeur web depuis plus de quatre ans, je construis des interfaces rapides et accessibles en Angular, Svelte et Vue. J'ai mis en production Secular Tarot, une application propulsée par des LLM, avec abonnements Stripe et 10 langues. Je développe au quotidien avec des outils d'IA comme Claude Code, et j'utilise l'IA quand elle sert une vraie idée.",
+    "skills": [
+      { "name": "Front-end", "items": ["TypeScript, JavaScript, HTML, CSS/SCSS", "Angular, Web Components", "Svelte 5, SvelteKit", "Vue, Nuxt", "React, Next.js"] },
+      { "name": "Rendu et performance", "items": ["SSR, SSG, streaming", "Google Lighthouse 4x100", "Design responsive, accessibilité"] },
+      { "name": "IA", "items": ["API Gemini, OpenRouter", "Prompts système et garde-fous", "Pipelines LLM en plusieurs étapes", "Filtrage des entrées, speech-to-text", "Claude Code"] },
+      { "name": "Données et services", "items": ["Supabase (auth, migrations SQL)", "Routes d'API, API REST", "Stripe (abonnements, webhooks)", "Java Spring"] },
+      { "name": "Qualité et déploiement", "items": ["Vitest", "Git, pull requests, CI/CD", "Vercel, Netlify"] }
+    ],
+    "jobs": [
+      {
+        "role": "Intégrateur web",
+        "org": "Plannit",
+        "dates": "avril 2022 – aujourd'hui",
+        "bullets": [
+          "Développement front-end professionnel en Angular",
+          "Intégration et personnalisation de Web Components",
+          "Intégration de solutions d'IA",
+          "Travail avec Git dans une très grande base de code"
+        ]
+      },
+      {
+        "role": "Analyste d'entrée de données",
+        "org": "Thibert inc.",
+        "dates": "septembre 2017 – mai 2022",
+        "bullets": [
+          "Saisie et maintien de données dans un système de gestion de contenu, où la précision compte",
+          "Travail dans un environnement professionnel en technologie, en parallèle de mes études"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Secular Tarot",
+        "url": "https://seculartarot.cards",
+        "dates": "2023 – aujourd'hui",
+        "stack": "SvelteKit, Svelte 5, TypeScript, Supabase, Gemini, Stripe, Vercel",
+        "summary": "Application de réflexion par le tarot, sans prétention divinatoire, où un LLM transforme un tirage en lecture écrite. Née d'un concours de développement web, aujourd'hui en production.",
+        "bullets": [
+          "Pipeline LLM en deux étapes (analyse, puis lecture), diffusé en continu à l'interface",
+          "Contrat de prompt partagé par tous les appels, et modèle de filtrage qui refuse les questions hors cadre",
+          "« Voix » configurables: ton, forme et température par style, et voix créées par les utilisateurs",
+          "Fournisseurs interchangeables (Gemini, OpenRouter); raisonnement désactivé sur les textes courts pour réduire latence et coût",
+          "Sortie HTML du modèle filtrée par liste blanche; abonnements Stripe, 10 langues, tests Vitest"
+        ]
+      },
+      {
+        "name": "Super Custom Packs",
+        "url": "https://super-custom-packs.vercel.app",
+        "dates": "2022",
+        "stack": "SvelteKit (SSR), Supabase, Vercel",
+        "summary": "Site permettant aux joueurs de Super Auto Pets de partager et copier des packs personnalisés.",
+        "bullets": [
+          "Google Lighthouse 4x100: performance, accessibilité, bonnes pratiques et SEO",
+          "Rendu côté serveur pour un premier affichage rapide, design responsive, déploiement continu"
+        ]
+      },
+      {
+        "name": "SN:AFU",
+        "url": "https://ggjsnafu.netlify.app",
+        "dates": "2020",
+        "stack": "Vue, Nuxt (SSG), Netlify",
+        "summary": "Site promotionnel du jeu de mon équipe au Global Game Jam 2020, livré en moins de 24 heures, avec un personnage SVG animé en CSS.",
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "degree": "Baccalauréat en informatique",
+        "school": "Université Concordia",
+        "dates": "2017 – 2022",
+        "detail": "Design logiciel, architecture de services web, travail d'équipe à distance"
+      },
+      {
+        "degree": "DEC en sciences informatiques et mathématiques",
+        "school": "Collège de Maisonneuve",
+        "dates": "2015 – 2017",
+        "detail": "Programmation orientée objet, Java"
+      }
+    ],
+    "languages": "Français, anglais",
+    "interests": "Game jams, Super Smash Bros"
+  },
+  "en": {
+    "meta": {
+      "title": "Kevin Brousseau, CV",
+      "description": "CV of Kevin Brousseau, web developer near Montréal: Angular, Svelte, Vue, TypeScript and AI-powered products."
+    },
+    "ui": {
+      "back": "Portfolio",
+      "home": "/",
+      "switchLabel": "Français",
+      "switchHref": "/fr/cv",
+      "download": "Download PDF"
+    },
+    "name": "Kevin Brousseau",
+    "subtitle": "Web developer, passionate about AI",
+    "location": "Châteauguay, Quebec",
+    "phone": "514-550-7051",
+    "email": "kevin.brousseau98@gmail.com",
+    "github": "github.com/cajukev",
+    "headings": {
+      "profile": "Profile",
+      "experience": "Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "education": "Education",
+      "languages": "Languages",
+      "interests": "Interests"
+    },
+    "profile": "Web developer for over four years, I build fast, accessible interfaces in Angular, Svelte and Vue. I shipped Secular Tarot, an LLM-powered app with Stripe subscriptions and 10 languages, to production. I work daily with AI tools like Claude Code, and I use AI when it serves a real idea.",
+    "skills": [
+      { "name": "Front-end", "items": ["TypeScript, JavaScript, HTML, CSS/SCSS", "Angular, Web Components", "Svelte 5, SvelteKit", "Vue, Nuxt", "React, Next.js"] },
+      { "name": "Rendering and performance", "items": ["SSR, SSG, streaming", "Google Lighthouse 4x100", "Responsive design, accessibility"] },
+      { "name": "AI", "items": ["Gemini API, OpenRouter", "System prompts and guardrails", "Multi-step LLM pipelines", "Input screening, speech-to-text", "Claude Code"] },
+      { "name": "Data and services", "items": ["Supabase (auth, SQL migrations)", "API routes, REST APIs", "Stripe (subscriptions, webhooks)", "Java Spring"] },
+      { "name": "Quality and deployment", "items": ["Vitest", "Git, pull requests, CI/CD", "Vercel, Netlify"] }
+    ],
+    "jobs": [
+      {
+        "role": "Web Integrator",
+        "org": "Plannit",
+        "dates": "April 2022 – present",
+        "bullets": [
+          "Professional front-end development in Angular",
+          "Integration and customization of Web Components",
+          "Integration of AI solutions",
+          "Working with Git in a very large codebase"
+        ]
+      },
+      {
+        "role": "Data Entry Analyst",
+        "org": "Thibert inc.",
+        "dates": "September 2017 – May 2022",
+        "bullets": [
+          "Entering and maintaining data in a content management system, where accuracy matters",
+          "Working in a professional tech environment alongside my studies"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Secular Tarot",
+        "url": "https://seculartarot.cards",
+        "dates": "2023 – present",
+        "stack": "SvelteKit, Svelte 5, TypeScript, Supabase, Gemini, Stripe, Vercel",
+        "summary": "A tarot reflection app with no claim to fortune-telling, where an LLM turns a card draw into a written reading. Started for a web development contest, now in production.",
+        "bullets": [
+          "Two-step LLM pipeline (analysis, then reading) streamed live to the UI",
+          "A prompt contract shared by every call, plus a screening model that rejects out-of-scope questions",
+          "Configurable 'voices': tone, form and temperature per style, and voices written by users",
+          "Swappable providers (Gemini, OpenRouter); reasoning off for short texts to cut latency and cost",
+          "Model HTML output filtered through an allowlist; Stripe subscriptions, 10 languages, Vitest tests"
+        ]
+      },
+      {
+        "name": "Super Custom Packs",
+        "url": "https://super-custom-packs.vercel.app",
+        "dates": "2022",
+        "stack": "SvelteKit (SSR), Supabase, Vercel",
+        "summary": "A site for Super Auto Pets players to share and copy custom packs.",
+        "bullets": [
+          "Google Lighthouse 4x100: performance, accessibility, best practices and SEO",
+          "Server-side rendering for a fast first paint, responsive design, continuous deployment"
+        ]
+      },
+      {
+        "name": "SN:AFU",
+        "url": "https://ggjsnafu.netlify.app",
+        "dates": "2020",
+        "stack": "Vue, Nuxt (SSG), Netlify",
+        "summary": "Promo site for my team's game at the 2020 Global Game Jam, shipped in under 24 hours, with an SVG character animated in CSS.",
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Computer Science",
+        "school": "Concordia University",
+        "dates": "2017 – 2022",
+        "detail": "Software design, web service architecture, remote teamwork"
+      },
+      {
+        "degree": "DEC in Computer Science and Mathematics",
+        "school": "Collège de Maisonneuve",
+        "dates": "2015 – 2017",
+        "detail": "Object-oriented programming, Java"
+      }
+    ],
+    "languages": "French, English",
+    "interests": "Game jams, Super Smash Bros"
+  }
+}

@@ -1,5 +1,6 @@
 <script>
   import { getContext, onMount } from "svelte";
+  import { page } from "$app/state";
   import translation from "./index.json";
   const lang = getContext("lang");
   let t = translation[lang];
@@ -9,10 +10,16 @@
   let section5;
   let scrollArrow;
 
-  let currentSquare = 0;
+  let currentSquare = 4;
+  const exitAnims = new Map();
 
-  // Get current ms
-  let timeStart = new Date().getTime();
+  // Project cards, in display order. Copy lives in index.json under section{key}.*
+  // (title and content; link, github and note are optional). logos: [left, right] from /static/Logos.
+  const projects = [
+    { key: "3.4", img: "site-4", logos: ["svelte", "supabase"] },
+    { key: "3.1", img: "site-1", logos: ["svelte", "supabase"] },
+    { key: "3.2", img: "site-2", logos: ["vue", "css"] },
+  ];
 
   onMount(() => {
     // Section 1 Stagger
@@ -20,21 +27,30 @@
     for (let i = 0; i < titleWords.length; i++) {
       titleWords[i].style.animationDelay = `${i * 0.25}s`;
     }
-    // Extra delay for the last word
-    titleWords[titleWords.length - 1].style.animationDelay = `${(titleWords.length - 1) * 0.25 + 0.25}s`;
+    // Wait a second before the last part
+    titleWords[titleWords.length - 1].style.animationDelay = `${(titleWords.length - 1) * 0.25 + 0.75}s`;
 
-    // Random number between 1 and 9
+    // Pick a random square to be the selected one (the centre one is the server-rendered default)
+    const squares = section5.getElementsByClassName("squares")[0].getElementsByTagName("button");
+    squares[currentSquare].classList.remove("special");
     currentSquare = Math.floor(Math.random() * 9);
-    let squareElem = section5.getElementsByClassName("squares")[0].getElementsByTagName("div")[currentSquare];
+    squares[currentSquare].classList.add("special");
 
     // First scroll event listener
     window.addEventListener("scroll", function () {
       if (firstScroll) return;
       firstScroll = true;
       section2.classList.remove("hiddenStart");
-      scrollArrow.classList.add("remove");
-
-      squareElem.classList.add("special");
+      // Animate the arrow out from wherever it currently is (mid fly-up or mid-bounce)
+      const arrowStyle = getComputedStyle(scrollArrow);
+      const exit = scrollArrow.animate(
+        [
+          { transform: arrowStyle.transform, opacity: arrowStyle.opacity },
+          { transform: "translate(-50%, 40px) scale(0.6, 1.3)", opacity: 0 },
+        ],
+        { duration: 450, easing: "cubic-bezier(0.55, 0, 1, 0.45)", fill: "forwards" }
+      );
+      exit.onfinish = () => scrollArrow.classList.add("remove");
 
       let listItems = section2.getElementsByTagName("li");
       for (let i = 0; i < listItems.length; i++) {
@@ -60,26 +76,32 @@
 
   let onSqClick = (index) => {
     if (index === currentSquare) return;
-    let timePassed = new Date().getTime() - timeStart;
+    const squares = section5.getElementsByClassName("squares")[0].getElementsByTagName("button");
+    const prev = squares[currentSquare];
+    const next = squares[index];
 
-    document
-      .getElementById("section5")
-      .getElementsByClassName("squares")[0]
-      .getElementsByTagName("div")
-      [currentSquare].classList.remove("special");
-    document
-      .getElementById("section5")
-      .getElementsByClassName("squares")[0]
-      .getElementsByTagName("div")
-      [index].classList.add("special");
-    document.getElementById("section5").getElementsByClassName("squares")[0].getElementsByTagName("div")[
-      index
-    ].style.animationDelay = `${(-timePassed / 1000) % 6}s`;
+    // Previous square: freeze its current spin pose, then ease it back to rest
+    // (colour and glow fade out via CSS transitions on ::after / box-shadow)
+    const fromTransform = getComputedStyle(prev).transform;
+    prev.classList.remove("special");
+    exitAnims.get(prev)?.cancel();
+    exitAnims.set(
+      prev,
+      prev.animate([{ transform: fromTransform }, { transform: "none" }], {
+        duration: 600,
+        easing: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      })
+    );
+
+    // New square: cancel any exit still running on it and start the spin fresh
+    exitAnims.get(next)?.cancel();
+    exitAnims.delete(next);
+    next.style.animationDelay = "";
+    next.classList.add("special");
     currentSquare = index;
   };
 
-  let siteHover = (i) => {
-    const content = document.getElementById("section3").getElementsByClassName("content")[i];
+  let siteHover = (content) => {
     content.getElementsByClassName("bg")[0].style.opacity = 1;
     content.getElementsByClassName("bg")[0].style.transform = "scaleX(1)";
     content.getElementsByClassName("text")[0].style.opacity = 1;
@@ -89,8 +111,7 @@
     content.getElementsByClassName("right")[0].style.opacity = 1;
     content.getElementsByClassName("right")[0].style.transform = "translateX(0)";
   };
-  let siteLeave = (i) => {
-    const content = document.getElementById("section3").getElementsByClassName("content")[i];
+  let siteLeave = (content) => {
     content.getElementsByClassName("left")[0].style.opacity = 0;
     content.getElementsByClassName("left")[0].style.transform = "translateX(-1rem)";
     content.getElementsByClassName("text")[0].style.opacity = 0;
@@ -102,14 +123,32 @@
   };
 </script>
 
+<svelte:head>
+  <title>{t["meta.title"]}</title>
+  <meta name="description" content={t["meta.description"]} />
+  <link rel="canonical" href="{page.url.origin}{lang === "fr" ? "/fr" : "/"}" />
+  <link rel="alternate" hreflang="en" href="{page.url.origin}/" />
+  <link rel="alternate" hreflang="fr" href="{page.url.origin}/fr" />
+  <link rel="alternate" hreflang="x-default" href="{page.url.origin}/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={t["meta.title"]} />
+  <meta property="og:description" content={t["meta.description"]} />
+  <meta property="og:url" content="{page.url.origin}{lang === "fr" ? "/fr" : "/"}" />
+  <meta property="og:image" content="{page.url.origin}/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={lang === "fr" ? "fr_CA" : "en_CA"} />
+  <meta name="twitter:card" content="summary_large_image" />
+</svelte:head>
+
 <div class="section" id="section1">
   <div class="squares">
-    <div class="sq1 bp2" />
-    <div class="sq2" />
-    <div class="sq3 special" />
-    <div class="sq4" />
-    <div class="sq5 bp2" />
-    <span class="light" />
+    <div class="sq1 bp2"></div>
+    <div class="sq2"></div>
+    <div class="sq3 special"></div>
+    <div class="sq4"></div>
+    <div class="sq5 bp2"></div>
+    <span class="light"></span>
   </div>
   <div class="content">
     <h1>{@html t.title}</h1>
@@ -135,179 +174,70 @@
 
 <div class="section" id="section3">
   <h2 class="appear">{t["section3.title"]}</h2>
-  <div class="frame appear" id="site4">
-    <picture>
-      <source srcset="site-4-400.webp" media="(max-width: 450px)" type="image/webp" />
-      <source srcset="site-4-400.jpg" media="(max-width: 450px)" type="image/jpeg" />
-      <source srcset="site-4-800.webp" media="(max-width: 800px)" type="image/webp" />
-      <source srcset="site-4-800.jpg" media="(max-width: 800px)" type="image/jpeg" />
-      <source srcset="site-4-1200.webp" media="(max-width: 1200px)" type="image/webp" />
-      <source srcset="site-4-1200.jpg" media="(max-width: 1200px)" type="image/jpeg" />
-      <source srcset="site-4-1600.webp" type="image/webp" />
-      <img src="site-4-1600.jpg" alt="site1" loading="lazy" class="preview" />
-    </picture>
-    <div
-      class="content"
-      on:pointerdown={() => siteHover(0)}
-      on:pointerover={() => siteHover(0)}
-      on:mouseleave={() => siteLeave(0)}
-    >
-      <div class="bg" />
-      <div class="left">
-        <img src="/Logos/svelte.svg" alt="" />
-      </div>
-      <div class="text">
-        <p class="title">{t["section3.4.title"]}</p>
-        <div class="links">
-          <a href={t["section3.4.link"]} >
-            {t["section3.4.link"]}
-          </a>
-          <a href={t["section3.4.github"]} >
-            <img src="Github.svg" alt={t["section3.4.title"] + " github"} />
-          </a>
+  {#each projects as project (project.key)}
+    {@const title = t[`section${project.key}.title`]}
+    {@const link = t[`section${project.key}.link`]}
+    {@const github = t[`section${project.key}.github`]}
+    {@const note = t[`section${project.key}.note`]}
+    <div class="frame appear">
+      <picture>
+        {#each [400, 800, 1200] as size}
+          <source srcset="{project.img}-{size}.webp" media="(max-width: {size === 400 ? 450 : size}px)" type="image/webp" />
+          <source srcset="{project.img}-{size}.jpg" media="(max-width: {size === 400 ? 450 : size}px)" type="image/jpeg" />
+        {/each}
+        <source srcset="{project.img}-1600.webp" type="image/webp" />
+        <img src="{project.img}-1600.jpg" alt="{t['section3.screenshot']} {title}" loading="lazy" class="preview" />
+      </picture>
+      <!-- The description only shows on hover or focus. A card with no links has nothing
+           else to tab to, so the card itself takes focus to stay keyboard-readable. -->
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div
+        class="content"
+        role="group"
+        aria-label={title}
+        tabindex={link || github ? undefined : 0}
+        onpointerdown={(e) => siteHover(e.currentTarget)}
+        onpointerover={(e) => siteHover(e.currentTarget)}
+        onmouseleave={(e) => siteLeave(e.currentTarget)}
+        onfocusin={(e) => siteHover(e.currentTarget)}
+        onfocusout={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) siteLeave(e.currentTarget);
+        }}
+      >
+        <div class="bg"></div>
+        <div class="left">
+          <img src="/Logos/{project.logos[0]}.svg" alt="" />
         </div>
-
-        <p class="textContent">{@html t["section3.4.content"]}</p>
-        <div class="mobileImages ubp2">
-          <img src="/Logos/svelte.svg" alt="" />
-          <img src="/Logos/supabase.svg" alt="" />
+        <div class="text">
+          <h3 class="title">{title}</h3>
+          {#if link || github}
+            <div class="links">
+              {#if link}
+                <a href={link}>{link}</a>
+              {/if}
+              {#if github}
+                <a href={github}>
+                  <img src="Github.svg" alt="{title}: GitHub" />
+                </a>
+              {/if}
+            </div>
+          {/if}
+          {#if note}
+            <p class="note"><i>{note}</i></p>
+          {/if}
+          <p class="textContent">{@html t[`section${project.key}.content`]}</p>
+          <div class="mobileImages ubp2">
+            {#each project.logos as logo}
+              <img src="/Logos/{logo}.svg" alt="" />
+            {/each}
+          </div>
         </div>
-      </div>
-      <div class="right">
-        <img src="/Logos/supabase.svg" alt="" />
+        <div class="right">
+          <img src="/Logos/{project.logos[1]}.svg" alt="" />
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="frame appear" id="site1">
-    <!-- Responsive picture images with webp option -->
-    <picture>
-      <source srcset="site-1-400.webp" media="(max-width: 450px)" type="image/webp" />
-      <source srcset="site-1-400.jpg" media="(max-width: 450px)" type="image/jpeg" />
-      <source srcset="site-1-800.webp" media="(max-width: 800px)" type="image/webp" />
-      <source srcset="site-1-800.jpg" media="(max-width: 800px)" type="image/jpeg" />
-      <source srcset="site-1-1200.webp" media="(max-width: 1200px)" type="image/webp" />
-      <source srcset="site-1-1200.jpg" media="(max-width: 1200px)" type="image/jpeg" />
-      <source srcset="site-1-1600.webp" type="image/webp" />
-      <img src="site-1-1600.jpg" alt="site1" loading="lazy" class="preview" />
-    </picture>
-    <div
-      class="content"
-      on:pointerdown={() => siteHover(1)}
-      on:pointerover={() => siteHover(1)}
-      on:mouseleave={() => siteLeave(1)}
-    >
-      <div class="bg" />
-      <div class="left">
-        <img src="/Logos/svelte.svg" alt="" />
-      </div>
-      <div class="text">
-        <p class="title">{t["section3.1.title"]}</p>
-        <div class="links">
-          <a href={t["section3.1.link"]}>
-            {t["section3.1.link"]}
-          </a>
-          <a href={t["section3.1.github"]} >
-            <img src="Github.svg" alt={t["section3.1.title"] + " github"} />
-          </a>
-        </div>
-        <p class="textContent">{@html t["section3.1.content"]}</p>
-        <div class="mobileImages ubp2">
-          <img src="/Logos/svelte.svg" alt="" />
-          <img src="/Logos/supabase.svg" alt="" />
-        </div>
-      </div>
-      <div class="right">
-        <img src="/Logos/supabase.svg" alt="" />
-      </div>
-    </div>
-  </div>
-
-  <div class="frame appear" id="site3">
-    <picture>
-      <source srcset="site-3-400.webp" media="(max-width: 450px)" type="image/webp" />
-      <source srcset="site-3-400.jpg" media="(max-width: 450px)" type="image/jpeg" />
-      <source srcset="site-3-800.webp" media="(max-width: 800px)" type="image/webp" />
-      <source srcset="site-3-800.jpg" media="(max-width: 800px)" type="image/jpeg" />
-      <source srcset="site-3-1200.webp" media="(max-width: 1200px)" type="image/webp" />
-      <source srcset="site-3-1200.jpg" media="(max-width: 1200px)" type="image/jpeg" />
-      <source srcset="site-3-1600.webp" type="image/webp" />
-      <img src="site-3-1600.jpg" alt="site3" loading="lazy" class="preview" />
-    </picture>
-    <div
-      class="content"
-      on:pointerdown={() => siteHover(2)}
-      on:pointerover={() => siteHover(2)}
-      on:mouseleave={() => siteLeave(2)}
-    >
-      <div class="bg" />
-      <div class="left">
-        <img src="/Logos/react.svg" alt="" />
-      </div>
-      <div class="text">
-        <p class="title">{t["section3.3.title"]}</p>
-        <div class="links">
-          <a href={t["section3.3.link"]}>
-            {t["section3.3.link"]}
-          </a>
-          <a href={t["section3.3.github"]} >
-            <img src="Github.svg" alt={t["section3.3.title"] + " github"} />
-          </a>
-        </div>
-        <p class="textContent">{@html t["section3.3.content"]}</p>
-        <div class="mobileImages ubp2">
-          <img src="/Logos/react.svg" alt="" />
-          <img src="/Logos/spring.svg" alt="" />
-        </div>
-      </div>
-      <div class="right">
-        <img src="/Logos/spring.svg" alt="" />
-      </div>
-    </div>
-  </div>
-  <div class="frame appear" id="site2">
-    <picture>
-      <source srcset="site-2-400.webp" media="(max-width: 450px)" type="image/webp" />
-      <source srcset="site-2-400.jpg" media="(max-width: 450px)" type="image/jpeg" />
-      <source srcset="site-2-800.webp" media="(max-width: 800px)" type="image/webp" />
-      <source srcset="site-2-800.jpg" media="(max-width: 800px)" type="image/jpeg" />
-      <source srcset="site-2-1200.webp" media="(max-width: 1200px)" type="image/webp" />
-      <source srcset="site-2-1200.jpg" media="(max-width: 1200px)" type="image/jpeg" />
-      <source srcset="site-2-1600.webp" type="image/webp" />
-      <img src="site-2-1600.jpg" alt="site1" loading="lazy" class="preview" />
-    </picture>
-    <div
-      class="content"
-      on:pointerdown={() => siteHover(3)}
-      on:pointerover={() => siteHover(3)}
-      on:mouseleave={() => siteLeave(3)}
-    >
-      <div class="bg" />
-      <div class="left">
-        <img src="/Logos/vue.svg" alt="" />
-      </div>
-      <div class="text">
-        <p class="title">{t["section3.2.title"]}</p>
-        <div class="links">
-          <a href={t["section3.2.link"]} >
-            {t["section3.2.link"]}
-          </a>
-          <a href={t["section3.2.github"]} >
-            <img src="Github.svg" alt={t["section3.2.title"] + " github"} />
-          </a>
-        </div>
-
-        <p class="textContent">{@html t["section3.2.content"]}</p>
-        <div class="mobileImages ubp2">
-          <img src="/Logos/vue.svg" alt="" />
-          <img src="/Logos/css.svg" alt="" />
-        </div>
-      </div>
-      <div class="right">
-        <img src="/Logos/css.svg" alt="" />
-      </div>
-    </div>
-  </div>
+  {/each}
 </div>
 <div class="section" id="section4">
   <h2 class="appear">{t["section4.title"]}</h2>
@@ -342,30 +272,35 @@
 <div class="section" id="section5" bind:this={section5}>
   <div class="flavour">
     <div class="squares appear">
-      <div class="sq1" on:click={() => onSqClick(0)} />
-      <div class="sq2" on:click={() => onSqClick(1)} />
-      <div class="sq3" on:click={() => onSqClick(2)} />
-      <div class="sq4" on:click={() => onSqClick(3)} />
-      <div class="sq5" on:click={() => onSqClick(4)} />
-      <div class="sq6" on:click={() => onSqClick(5)} />
-      <div class="sq7" on:click={() => onSqClick(6)} />
-      <div class="sq8" on:click={() => onSqClick(7)} />
-      <div class="sq9" on:click={() => onSqClick(8)} />
+      <button type="button" class="sq1" aria-label="{t['section5.square']} 1" onclick={() => onSqClick(0)}></button>
+      <button type="button" class="sq2" aria-label="{t['section5.square']} 2" onclick={() => onSqClick(1)}></button>
+      <button type="button" class="sq3" aria-label="{t['section5.square']} 3" onclick={() => onSqClick(2)}></button>
+      <button type="button" class="sq4" aria-label="{t['section5.square']} 4" onclick={() => onSqClick(3)}></button>
+      <button type="button" class="sq5 special" aria-label="{t['section5.square']} 5" onclick={() => onSqClick(4)}></button>
+      <button type="button" class="sq6" aria-label="{t['section5.square']} 6" onclick={() => onSqClick(5)}></button>
+      <button type="button" class="sq7" aria-label="{t['section5.square']} 7" onclick={() => onSqClick(6)}></button>
+      <button type="button" class="sq8" aria-label="{t['section5.square']} 8" onclick={() => onSqClick(7)}></button>
+      <button type="button" class="sq9" aria-label="{t['section5.square']} 9" onclick={() => onSqClick(8)}></button>
     </div>
     <i class="appear">{t["section5.quote"]}</i>
+    <p class="appear">{@html t["section5.paragraph"]}</p>
   </div>
 </div>
 
 <div class="section" id="section6">
   <h2 class="appear">{t["section6.title"]}</h2>
   <div class="contactButtons">
-    <a href="mailto:kevin.brousseau98@gmail.com" class="appear" >
-      <img src="at.svg" alt="email">
+    <a href="mailto:kevin.brousseau98@gmail.com" class="appear">
+      <img src="at.svg" alt={t["section6.email"]} />
     </a>
-    <a href="tel:514-550-7051" class="appear" >
-      <img src="Phone.svg" alt="phone">
+    <a href="tel:514-550-7051" class="appear">
+      <img src="Phone.svg" alt={t["section6.phone"]} />
+    </a>
+    <a href="https://github.com/cajukev" class="appear">
+      <img src="Github.svg" alt="GitHub" />
     </a>
   </div>
+  <a class="cvLink appear" href={lang === "fr" ? "/fr/cv" : "/cv"}>{t["section6.cv"]}</a>
 </div>
 
 <style lang="scss">
@@ -481,7 +416,7 @@
       & p {
         margin-top: 0.75rem;
       }
-      & li {
+      & :global(li) {
         margin-top: 0.25rem;
       }
     }
@@ -514,6 +449,10 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        &:focus-visible {
+          outline: 3px solid $accent-color;
+          outline-offset: -3px;
+        }
 
         & .bg {
           position: absolute;
@@ -581,6 +520,9 @@
               height: 1.5rem;
               margin-left: 1rem;
             }
+          }
+          & .note {
+            margin-top: 0.5rem;
           }
           & .textContent {
             margin-top: 1.5rem;
@@ -655,20 +597,32 @@
         grid-template-columns: repeat(3, 1fr);
         grid-template-rows: repeat(3, 1fr);
         gap: 1rem;
-        & div {
+        & button {
           cursor: pointer;
-          transition: transform 0.25s ease;
+          &:focus-visible {
+            outline: 3px solid $accent-color;
+            outline-offset: 4px;
+          }
+          transition:
+            transform 0.25s ease,
+            box-shadow 0.5s ease;
           &:hover:not(.special) {
             transform: scale(1.1);
           }
         }
-        & .special {
+        & :global(.special) {
           animation-duration: 6s;
           animation-delay: 0s;
         }
       }
       & i {
         margin-top: 1.5rem;
+      }
+      & p {
+        max-width: 40rem;
+        margin: 0.5rem 0 0;
+        text-align: center;
+        line-height: 1.6;
       }
     }
   }
@@ -685,6 +639,15 @@
     flex-direction: column;
     align-items: center;
 
+    & .cvLink {
+      margin-top: 2.5rem;
+      color: $main-color;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: $accent-color;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
     & .contactButtons {
       display: flex;
       justify-content: center;
